@@ -23,8 +23,9 @@ export function Footer({ sampleNote = true, chargeNote = false }: { sampleNote?:
             </Link>
             <a href={APP_LOGIN}>Log in</a>
             <a href={CONTACT}>Contact</a>
-            {/* a plain link: /privacy redirects to the legal host, and a prefetch would hit it cross-origin */}
-            <a href="/privacy">Privacy</a>
+            <Link href="/privacy" prefetch={false}>
+              Privacy
+            </Link>
           </nav>
         </div>
         {chargeNote && <p className="lp-foot-fine">*Card charges are checked when your bank posts them.</p>}
