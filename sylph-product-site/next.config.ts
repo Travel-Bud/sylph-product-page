@@ -25,11 +25,6 @@ const nextConfig: NextConfig = {
       // the /fresh/lab boards and the /launching-soon page (retired 2026-09-30) live in git history
       { source: "/fresh/lab/:path*", destination: "/", permanent: false },
       { source: "/launching-soon", destination: "/", permanent: false },
-      {
-        source: "/privacy",
-        destination: "https://legal.januslabsinc.com/sylph/v1/privacy",
-        permanent: true,
-      },
     ];
   },
 };

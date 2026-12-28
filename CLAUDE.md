@@ -23,7 +23,7 @@ sylph-product-site/
   src/app/legacy-fonts.ts           Satoshi and IBM Plex Mono, loaded only by /terms through its layout
   public/site/                      film (the launch-film stills the landing uses), scroll (the scroll scenes' Seedance clips and frames), characters (the Priya and Dana cast), sound, clip (the social clip), video
   scripts/                          shot.mjs (frame capture), explore-check.mjs (console and overflow check), clip/ (clip renderer)
-  next.config.ts                    image formats + the /privacy redirect and the retired-route redirects
+  next.config.ts                    image formats + the retired-route redirects
   pnpm-workspace.yaml               allowBuilds (see below)
 ```
 
@@ -70,7 +70,7 @@ Two variables, both `NEXT_PUBLIC_*`, so they bake into the bundle at build time.
 | `/pricing` | pricing page (the landing's nav, footer and `sub.css`) |
 | `/demo` | demo request page: the wired `demo-form.tsx` posts through `useServerActions` to the email worker, or "Or pick a time now" opens Atharva's Calendly (`DEMO`) |
 | `/terms` | stub page, stays until a terms document is published |
-| `/privacy` | no page; `next.config.ts` issues a 308 to `https://legal.januslabsinc.com/sylph/v1/privacy` |
+| `/privacy` | the privacy policy as a web page (Google's app verification needs it on this domain). The text is `src/app/privacy/policy.generated.ts`, written by `export_web.py` in the `sylph-legal` repo from `privacy_policy.tex`: change it there, never here, and publish the PDF in the same sitting |
 | `/fresh`, `/fresh/demo`, `/fresh/pricing` | 308 to `/`, `/demo`, `/pricing` (the preview was promoted 2026-09-08) |
 | `/api/demo` | stub that returns `{ok:true}`; NOT the real submit path, the form never calls it |
 | `/v2`, `/v2/sides`, `/v2/ledger` | 307 to `/` (the V2 exploration; the other directions live in git history) |
@@ -82,7 +82,7 @@ Two variables, both `NEXT_PUBLIC_*`, so they bake into the bundle at build time.
 ## Cross-host link contract
 
 - The only links from this site to the app are `https://app.sylph-product.com/login` (`APP_LOGIN` in `site/anchors.ts`, used by `landing/nav.tsx` and `landing/footer.tsx` on `/`, `/pricing` and `/demo`, and by `v2-sides/nav.tsx` on `/v2/sounds`). The app never links back to this site.
-- Legal documents live on `https://legal.januslabsinc.com/sylph/v1/` and are never rendered here. `/privacy` redirects there; `/terms` keeps a stub because no terms document is published yet.
+- Legal documents live on `https://legal.januslabsinc.com/sylph/v1/`. Only the privacy policy is also rendered here, at `/privacy`; `/terms` keeps a stub because no terms document is published yet.
 
 ## Demo-lead path
 
@@ -103,4 +103,4 @@ Two variables, both `NEXT_PUBLIC_*`, so they bake into the bundle at build time.
 
 - No SEO files (`robots.ts`, `sitemap.ts`, per-route metadata).
 - No analytics beyond Vercel Web Analytics (`<Analytics />` in the root layout, PR #7).
-- No legal-document rendering; the legal host owns that.
+- No legal-document rendering beyond `/privacy`; the legal host owns the rest.
